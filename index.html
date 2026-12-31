@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านของใช้และเครื่องเขียนสำนักงาน</title>
+<meta name="description" content="ของใช้ทั่วไปและอุปกรณ์สำนักงาน เลือกใส่ตะกร้าแล้วส่งรายการสั่งซื้อให้ร้านได้เลย">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#17264d;--soft:#56617d;--paper:#fff;--desk:#eef1f6;--line:#d5dbe7;--mark:#ffd83d;--go:#1f5eff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.6 "IBM Plex Sans Thai","Leelawadee UI",Thonburi,"Noto Sans Thai",sans-serif;color:var(--ink);background:var(--desk)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font-weight:700;font-size:1.15rem;color:inherit;text-decoration:none}
+.cart-btn{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:500;white-space:nowrap}
+.hero{padding:52px 0 32px}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.35;margin:0 0 12px;max-width:18em}
+.hero mark{background:linear-gradient(transparent 55%,var(--mark) 55%,var(--mark) 92%,transparent 92%);color:inherit}
+.hero p{margin:0;color:var(--soft);max-width:36em;font-size:1.08rem}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.tools input{flex:1 1 240px}
+.tools input,.tools select,.field{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:0}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.cats button{background:transparent;border:1px solid #b8c1d3;border-radius:8px;padding:6px 14px}
+.cats button[aria-pressed=true]{background:var(--mark);border-color:var(--mark);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px;margin-bottom:56px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:140px;display:grid;place-items:center;font-size:3.6rem;background:#f7f8fb;border-bottom:1px solid var(--line)}
+.pic img{width:100%;height:140px;object-fit:cover;display:block}
+.body{padding:14px;display:flex;flex-direction:column;flex:1}
+.body h2{font-size:1.02rem;line-height:1.45;margin:0}
+.unit{color:var(--soft);font-size:.9rem;margin:2px 0 12px}
+.row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:700;font-size:1.15rem}
+.add{background:var(--go);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-weight:500}
+.empty{color:var(--soft);padding:32px 0}
+.info{background:var(--paper);border-top:1px solid var(--line);padding:40px 0}
+.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.info h2{font-size:1.25rem;margin:0 0 8px}
+.info p,.info ol{margin:0;color:var(--soft)}
+.info ol{padding-left:1.3em}
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(430px,100vw);max-width:none;height:100dvh;max-height:none;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(23,38,77,.45)}
+.panel{padding:20px;min-height:100%}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.top h2{margin:0;font-size:1.3rem}
+.plain{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:36px;height:36px;border:1px solid var(--line);background:var(--desk);border-radius:8px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;margin:16px 0 4px}
+.note{color:var(--soft);font-size:.9rem;margin:0 0 16px}
+label{display:block;font-weight:500;margin-bottom:12px}
+.field{display:block;width:100%;margin-top:4px;font-weight:400}
+.main,.alt{display:block;width:100%;border-radius:8px;padding:11px;text-align:center;font-weight:700;text-decoration:none;margin-top:10px}
+.main{background:var(--go);color:#fff;border:0}
+.alt{background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
+#status{min-height:1.6em;margin:10px 0 0;font-weight:500}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#" data-shop="name"></a>
+  <button class="cart-btn" id="openCart">ตะกร้า (<span id="count">0</span>)</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>ของใช้ในบ้านและ<mark>ของใช้สำนักงาน</mark> สั่งครบในที่เดียว</h1>
+    <p>เลือกสินค้าใส่ตะกร้า แล้วส่งรายการให้ร้าน ทางร้านจะยืนยันยอดและค่าส่งก่อนชำระเงิน</p>
+  </section>
+  <div class="tools">
+    <input id="q" type="search" placeholder="ค้นหา เช่น ปากกา กระดาษ" aria-label="ค้นหาสินค้า">
+    <select id="sort" aria-label="เรียงสินค้า">
+      <option value="">เรียงตามร้านแนะนำ</option>
+      <option value="low">ราคาต่ำไปสูง</option>
+      <option value="high">ราคาสูงไปต่ำ</option>
+    </select>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="info"><div class="wrap">
+  <section><h2>วิธีสั่งซื้อ</h2><ol>
+    <li>เลือกสินค้าใส่ตะกร้า</li><li>กรอกชื่อและที่อยู่จัดส่ง</li><li>ส่งรายการให้ร้าน แล้วรอยืนยันยอด</li>
+  </ol></section>
+  <section><h2>ติดต่อร้าน</h2><p id="contact"></p></section>
+</div></footer>
+
+<dialog id="cart" aria-labelledby="cartTitle"><div class="panel">
+  <div class="top"><h2 id="cartTitle">ตะกร้าของคุณ</h2><button class="plain" id="closeCart">ปิด</button></div>
+  <div id="items"></div>
+  <div id="checkout">
+    <div class="total"><span>รวมค่าสินค้า</span><span id="sum"></span></div>
+    <p class="note">ยังไม่รวมค่าจัดส่ง</p>
+    <label>ชื่อผู้รับ<input class="field" id="cname" autocomplete="name"></label>
+    <label>เบอร์โทร<input class="field" id="cphone" type="tel" autocomplete="tel"></label>
+    <label>ที่อยู่จัดส่ง<textarea class="field" id="caddr" rows="3" autocomplete="street-address"></textarea></label>
+    <button class="main" id="copy">คัดลอกรายการสั่งซื้อ</button>
+    <a class="alt" id="line" target="_blank" rel="noopener" hidden>เปิด LINE ร้าน</a>
+    <button class="alt" id="mail" hidden>ส่งทางอีเมล</button>
+    <p id="status" role="status"></p>
+  </div>
+</div></dialog>
+
+<script>
+/* ========== 1) แก้ข้อมูลร้านตรงนี้ ==========
+   ช่องไหนเว้นว่าง "" ปุ่มและข้อมูลนั้นจะไม่แสดง */
+const SHOP = {
+  name:  "ชื่อร้านของคุณ",
+  phone: "",   // เช่น "081-234-5678"
+  line:  "",   // ลิงก์ LINE ของร้าน เช่น "https://lin.ee/xxxxxxx"
+  email: ""    // เช่น "shop@example.com"
+};
+
+/* ========== 2) แก้รายการสินค้าตรงนี้ (ราคาเป็นตัวอย่าง) ==========
+   id ห้ามซ้ำกัน / img คือชื่อไฟล์รูปที่อัปโหลดไว้ เช่น img:"pen.jpg"
+   ถ้าไม่มี img จะแสดง icon แทน */
+const PRODUCTS = [
+  {id:1,  cat:"เครื่องเขียน",   name:"ปากกาลูกลื่น สีน้ำเงิน", unit:"แพ็ก 12 ด้าม", price:60,  icon:"🖊️"},
+  {id:2,  cat:"เครื่องเขียน",   name:"ดินสอ 2B",            unit:"กล่อง 12 แท่ง", price:45,  icon:"✏️"},
+  {id:3,  cat:"เครื่องเขียน",   name:"สมุดโน้ต A5",          unit:"1 เล่ม",       price:35,  icon:"📓"},
+  {id:4,  cat:"เครื่องเขียน",   name:"กรรไกรอเนกประสงค์",     unit:"1 เล่ม",       price:49,  icon:"✂️"},
+  {id:5,  cat:"กระดาษและแฟ้ม", name:"กระดาษถ่ายเอกสาร A4",   unit:"1 รีม 500 แผ่น", price:125, icon:"📄"},
+  {id:6,  cat:"กระดาษและแฟ้ม", name:"แฟ้มเอกสาร A4",         unit:"1 แฟ้ม",       price:65,  icon:"📁"},
+  {id:7,  cat:"กระดาษและแฟ้ม", name:"ซองจดหมายสีขาว",       unit:"แพ็ก 50 ซอง",  price:55,  icon:"✉️"},
+  {id:8,  cat:"อุปกรณ์สำนักงาน", name:"คลิปหนีบกระดาษ",       unit:"1 กล่อง",      price:20,  icon:"📎"},
+  {id:9,  cat:"อุปกรณ์สำนักงาน", name:"เครื่องคิดเลข 12 หลัก",  unit:"1 เครื่อง",     price:250, icon:"🧮"},
+  {id:10, cat:"อุปกรณ์สำนักงาน", name:"เมาส์ไร้สาย",          unit:"1 ตัว",        price:290, icon:"🖱️"},
+  {id:11, cat:"ของใช้ทั่วไป",   name:"กระดาษทิชชู",         unit:"แพ็ก 6 ม้วน",   price:79,  icon:"🧻"},
+  {id:12, cat:"ของใช้ทั่วไป",   name:"สบู่เหลวล้างมือ",       unit:"ขวด 450 มล.",  price:59,  icon:"🧴"},
+  {id:13, cat:"ของใช้ทั่วไป",   name:"ถ่านอัลคาไลน์ AA",      unit:"แพ็ก 4 ก้อน",   price:89,  icon:"🔋"},
+  {id:14, cat:"ของใช้ทั่วไป",   name:"หลอดไฟ LED",          unit:"1 หลอด",      price:75,  icon:"💡"},
+  {id:15, cat:"ทำความสะอาด",   name:"ไม้กวาด",             unit:"1 ด้าม",       price:69,  icon:"🧹"},
+  {id:16, cat:"ทำความสะอาด",   name:"ฟองน้ำล้างจาน",        unit:"แพ็ก 3 ชิ้น",    price:29,  icon:"🧽"}
+];
+
+/* ========== ส่วนการทำงานของเว็บ ไม่จำเป็นต้องแก้ ========== */
+const $ = id => document.getElementById(id);
+const baht = n => n.toLocaleString("th-TH") + " บาท";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cart = {}, cat = "ทั้งหมด";
+try { cart = JSON.parse(localStorage.getItem("shop-cart")) || {}; } catch (e) {}
+
+document.querySelectorAll("[data-shop=name]").forEach(e => e.textContent = SHOP.name);
+document.title = SHOP.name + " | ของใช้ทั่วไปและของใช้สำนักงาน";
+$("contact").innerHTML = [SHOP.phone && "โทร " + esc(SHOP.phone), SHOP.email && "อีเมล " + esc(SHOP.email),
+  SHOP.line && `<a href="${esc(SHOP.line)}" target="_blank" rel="noopener">LINE ร้าน</a>`].filter(Boolean).join("<br>") || "ใส่ช่องทางติดต่อของร้านในส่วน SHOP ของไฟล์นี้";
+if (SHOP.line) { $("line").href = SHOP.line; $("line").hidden = false; }
+$("mail").hidden = !SHOP.email;
+
+function drawCats() {
+  $("cats").innerHTML = ["ทั้งหมด", ...new Set(PRODUCTS.map(p => p.cat))]
+    .map(c => `<button data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
+}
+function drawGrid() {
+  const q = $("q").value.trim().toLowerCase(), s = $("sort").value;
+  const list = PRODUCTS.filter(p => (cat === "ทั้งหมด" || p.cat === cat) && (p.name + p.cat).toLowerCase().includes(q));
+  if (s) list.sort((a, b) => s === "low" ? a.price - b.price : b.price - a.price);
+  $("grid").innerHTML = list.map(p => `<article class="card">
+    <div class="pic">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : `<span aria-hidden="true">${p.icon || "📦"}</span>`}</div>
+    <div class="body"><h2>${esc(p.name)}</h2><p class="unit">${esc(p.unit)}</p>
+    <div class="row"><span class="price">${baht(p.price)}</span><button class="add" data-add="${p.id}" aria-label="ใส่ตะกร้า ${esc(p.name)}">ใส่ตะกร้า</button></div></div>
+  </article>`).join("") || `<p class="empty">ไม่พบสินค้า ลองใช้คำอื่นหรือเลือกหมวด "ทั้งหมด"</p>`;
+}
+const lines = () => PRODUCTS.filter(p => cart[p.id] > 0).map(p => ({...p, n: cart[p.id]}));
+const total = () => lines().reduce((t, p) => t + p.price * p.n, 0);
+function drawCart() {
+  const l = lines();
+  $("count").textContent = l.reduce((t, p) => t + p.n, 0);
+  $("items").innerHTML = l.map(p => `<div class="item"><strong>${esc(p.name)}</strong><span>${baht(p.price * p.n)}</span>
+    <span class="unit">${esc(p.unit)}</span><span class="qty"><button data-step="-1" data-id="${p.id}" aria-label="ลด ${esc(p.name)}">−</button>${p.n}<button data-step="1" data-id="${p.id}" aria-label="เพิ่ม ${esc(p.name)}">+</button></span></div>`).join("")
+    || `<p class="empty">ยังไม่มีสินค้าในตะกร้า</p>`;
+  $("checkout").hidden = !l.length;
+  $("sum").textContent = baht(total());
+  try { localStorage.setItem("shop-cart", JSON.stringify(cart)); } catch (e) {}
+}
+function change(id, n) {
+  cart[id] = (cart[id] || 0) + n;
+  if (cart[id] <= 0) delete cart[id];
+  $("status").textContent = "";
+  drawCart();
+}
+function orderText() {
+  const miss = [["cname", "ชื่อผู้รับ"], ["cphone", "เบอร์โทร"], ["caddr", "ที่อยู่จัดส่ง"]].find(([id]) => !$(id).value.trim());
+  if (miss) { $("status").textContent = "กรุณากรอก" + miss[1]; $(miss[0]).focus(); return null; }
+  return ["สั่งซื้อสินค้า " + SHOP.name, ...lines().map((p, i) => `${i + 1}. ${p.name} (${p.unit}) x ${p.n} = ${baht(p.price * p.n)}`),
+    "รวมค่าสินค้า " + baht(total()) + " (ยังไม่รวมค่าส่ง)", "", "ชื่อ: " + $("cname").value.trim(),
+    "โทร: " + $("cphone").value.trim(), "ที่อยู่: " + $("caddr").value.trim()].join("\n");
+}
+$("cats").onclick = e => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; drawCats(); drawGrid(); } };
+$("grid").onclick = e => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  change(b.dataset.add, 1);
+  b.textContent = "ใส่แล้ว"; setTimeout(() => b.textContent = "ใส่ตะกร้า", 900);
+};
+$("items").onclick = e => { const b = e.target.closest("[data-step]"); if (b) change(b.dataset.id, +b.dataset.step); };
+$("q").oninput = $("sort").onchange = drawGrid;
+$("openCart").onclick = () => $("cart").showModal();
+$("closeCart").onclick = () => $("cart").close();
+$("cart").onclick = e => { if (e.target === $("cart")) $("cart").close(); };
+$("copy").onclick = async () => {
+  const t = orderText(); if (!t) return;
+  try { await navigator.clipboard.writeText(t); $("status").textContent = "คัดลอกแล้ว นำไปวางในแชตของร้านได้เลย"; }
+  catch (e) { prompt("คัดลอกข้อความนี้ส่งให้ร้าน", t); }
+};
+$("mail").onclick = () => {
+  const t = orderText();
+  if (t) location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("สั่งซื้อสินค้า")}&body=${encodeURIComponent(t)}`;
+};
+drawCats(); drawGrid(); drawCart();
+</script>
+</body>
+</html>
